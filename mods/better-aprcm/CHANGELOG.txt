@@ -1,4 +1,12 @@
 🗣️Nuevos Cambios/New Changes:
+V0.5.3
+
+🔁 Rework:
+2Spooky: also grants +0.5 fire rate and +0.2 shot speed (Repentance+ effect).
+Its pickup text now says so (English and Spanish).
+The stat bonus needs the native mod (libprueba) in the modded APK; this mod tells the game to recalculate fire rate and shot speed when you pick it up.
+
+🗣️Nuevos Cambios/New Changes:
 V0.5.2
 
 📝 Texts:

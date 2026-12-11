@@ -36,6 +36,7 @@ ITEM_SET = {
     326: {"maxcharges": "90"},             # Breath of Life 3 s
     56:  {"maxcharges": "45"},             # Lemon Mishap 1.5 s
     219: {"hearts": "1", "blackhearts": "2"},  # Old Bandage (línea rota en V0.5)
+    554: {"cache": "color firedelay shotspeed"},  # 2Spooky: recalcular cadencia y vel. de disparo (bono en el mod nativo)
 }
 POOL_ADD = {"treasure": [("710", "1", "1", "0.1")],          # Bag of Crafting
             "planetarium": [("677", "0.8", "1", "0.1"),      # Astral Projection
@@ -55,6 +56,7 @@ ANM2_NAMES = {  # nombre en el mod V0.5 -> nombre que pide el juego
 # Textos al recoger el objeto (patch/stringtable.sta), en inglés y español
 BK, SH = ("HP up + black heart", "+ Vida, + corazón negro"), ("HP up + soul heart", "+ Vida, + corazón de alma")
 PICKUP_TEXT = {
+    "2SPOOKY_DESCRIPTION": ("4me + tears up + shot speed up", "4me + cadencia, + vel. de disparo"),
     "RAW_LIVER_DESCRIPTION": ("HP up + soul heart + black heart", "+ Vida, + corazón de alma y negro"),
     "LUNCH_DESCRIPTION": BK, "DINNER_DESCRIPTION": BK, "DESSERT_DESCRIPTION": BK,
     "ROTTEN_MEAT_DESCRIPTION": BK, "BUCKET_OF_LARD_DESCRIPTION": BK, "SUPPER_DESCRIPTION": BK,
