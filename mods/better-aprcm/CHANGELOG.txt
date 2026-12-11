@@ -1,0 +1,444 @@
+🗣️Nuevos Cambios/New Changes:
+V0.5.1
+
+🧩 Compatibility:
+The mod now uses the port's patch/ format: it only changes the values it lists, so it can be used together with other mods.
+Room files and locusts.xml are still full files.
+
+🦷Bug Fixes:
+items.xml had a syntax error (Old Bandage) that could stop the whole file from loading. Fixed.
+The accelerated animations of Blood Donation Machine, Devil Beggar, Shell Game, Key Master and Bomb Bum were not loading (wrong file names). Fixed.
+Donation Machine animations are now accelerated too (2x).
+Added changes that were in the list but missing from the mod: Maggy's Bow, Magic Skin, Friend Finder, Crystal Ball, TMTRAINER price, Bag of Crafting in the Treasure Room, Astral Projection and Echo Chamber in the Planetarium, Moter champion.
+Recharge times now match the list: Glass Cannon 2 s, Isaac's Tears 0.25 s, The Bean 0.25 s, Kidney Bean 0.25 s, Butter Bean 0.16 s, Mom's Bracelet 0.25 s, Breath of Life 3 s, Lemon Mishap 1.5 s.
+
+↩️ Reverted (unintended changes, back to the original game):
+Meat Cleaver, Mama Mega, Revelation, Spin to Win, Lazarus Risen (Anemic again), Tainted Jacob ghost form, Blaster health, the half heart pickup no longer counts as a champion.
+Heartbreak was removed from the Planetarium.
+
+📝 Changes that were already in the mod but missing from this list:
+Items:
+Best Friend: Charge reduced from 3 to 1.
+Scissors: Charge reduced from 4 to 2.
+Placebo: Charge reduced from 4 to 2.
+Glowing Hour Glass: Charge reduced from 2 to 1.
+Old Bandage: Now also grants +1 Black Heart and heals half a heart.
+Placenta: Now grants +2 Heart Containers and +1 Black Heart.
+Jupiter: Now heals 3 Red Hearts.
+Larynx: Its cooldown value was changed from 12 to 30.
+Ocular Rift: Costs 1 Heart in the Devil Room.
+The quality of about 80 items was changed.
+Abyss locusts deal different damage.
+Pools:
+Shop: Portable Slot removed.
+Devil Room: Dry Baby added, Brother Bobby and Sister Maggy removed.
+Baby Shop: Blood Bag added, Sacrificial Dagger removed.
+Greed Mode boss: Ball of Bandages removed.
+Corpse: The Pile can appear as a boss.
+Characters:
+Lazarus no longer starts with a pill (he gets Suicide King instead).
+Tainted Lazarus (dead form): Begins With There's Options.
+Tainted Keeper: +1 Coin Heart.
+Tainted Blue Baby: +2 Bombs instead of +1.
+Eden and Tainted Eden do not get the extra Key and Bomb.
+Enemies:
+Now these enemies can be champions: Attack Fly, Tuff Twin.
+Flooded Caves: Wraith added.
+Wall Huggers, Pokies and Slides were removed from some rooms.
+
+🗣️Nuevos Cambios/New Changes:
+V0.5
+
+🔁 NEW Pool:
+Planetarium:
+Zodiac (80% Weight)
+Astral Projection (80% Weight)
+Eden's Blessing (80% Weight)
+Star of Bethlehem (50% Weight)
+Echo Chamber (50% Weight)
+Crown of Light (25% Weight)
+Sacred Orb (25% Weight)
+
+💪Buff:
+Characters:
+Lazarus: Begin With Lazarus' Rags.
+Judas: Begin With The Card "V - The Hierophant"
+Samson: Dull Razor functions like the active items of the Tainted characters.
+Tainted Keeper: Begin With Store Credit.
+
+Items:
+Stem Cells: Now also grants +1 Soul Heart.
+Magic Scab: Now also grants +1 Black Heart.
+Thunder Thighs: Now also grants +1 Black Heart.
+Maggy's Bow: Now also grants +1 Soul Heart.
+Clicker: Charge reduced from 6 to 2.
+Dataminer: Charge reduced from 4 to 2.
+Teleport!: Changed from a 2-room charge to a 3-second timed recharge.
+Friendly Ball: Changed from a 2-room charge to a 5-second timed recharge.
+Compost: Charge reduced from 2 to 1.
+Wait What?: Recharge time reduced from 10 seconds to 1.5 seconds.
+Black Hole: Charge reduced from 4 to 2.
+Moving Box: Charge reduced from 4 to 1.
+Scooper: Charge reduced from 3 to 1.
+Yuck Heart: Charge reduced from 4 to 2.
+Yum Heart: Charge reduced from 4 to 3.
+Doctor's Remote: Charge reduced from 2 to 1.
+My Little Unicorn: Charge reduced from 4 to 3, Now its invulnerability lasts 7 seconds.
+Monstro's Tooth: Charge reduced from 3 to 2.
+The Gamekid: Charge reduced from 4 to 2, Now its invulnerability lasts 9 seconds and persists when moving to the next room.
+Book of Secrets: Charge reduced from 6 to 2.
+D12: Charge reduced from 3 to 1.
+Mine Crafter: Changed from a 1-room charge to a 3-second timed recharge.
+Pause: Charge reduced from 2 to 1.
+Metronome: Charge reduced from 2 to 1.
+Free Lemonade: Charge reduced from 4 to 1.
+Stitches: Recharge time reduced from 3 seconds to 1 second.
+Crack the Sky: Charge reduced from 4 to 3, Now Summons beams of light for 6 seconds that persist between rooms.
+How to Jump: Now you can use it in less time.
+D100: Charge reduced from 6 to 4.
+Red Candle: Recharge time reduced from 3.67 seconds to 0.5 seconds.
+Head of Krampus: Charge reduced from 3 to 2.
+Converter: Charge reduced from 3 to 1, Now also grants +1 Black Heart.
+Undefined: Charge reduced from 6 to 3.
+The Boomerang: Recharge time reduced from 2.33 seconds to 0.5 seconds.
+Mega Bean: Charge reduced from 3 to 1.
+Glass Cannon: Recharge time reduced from 3.67 seconds to 2 seconds, Now grants +1 Heart Container.
+Broken Glass Cannon: Charge reduced from 4 to 3.
+Tear Detonator: Recharge time reduced from 15 seconds to 3 seconds.
+D8: Charge reduced from 4 to 3.
+Delirious: Charge reduced from 12 to 5.
+Sprinkler: Charge reduced from 4 to 2.
+Telekinesis: Recharge time reduced from 6.67 seconds to 3 seconds, Its shield lasts for 4 seconds and persists between rooms.
+Alabaster Box: Charge reduced from 12 Soul Hearts to 8 Soul Hearts.
+Eraser: It now uses a normal 7-room charge.
+Jar of Wisps: Charge reduced from 12 to 4.
+Dark Arts: Recharge time reduced from 6 seconds to 3 seconds, Now its effect lasts 2 seconds.
+Keeper's Box: Charge reduced from 4 to 3.
+Decap Attack: Recharge time reduced from 3.67 seconds to 1 second.
+The Nail: Using it does not reduce your speed.
+We Need To Go Deeper!: Charge reduced from 6 to 3.
+Deck of Cards: Charge reduced from 6 to 3.
+The Pinking Shears: Charge reduced from 4 to 2.
+IV Bag: Now grants +1 Heart Container and heals 3 Red Hearts.
+Guppy's Head: The first time, you will be able to use it twice in a row.
+Mom's Box: Charge reduced from 4 to 3.
+D1: Charge reduced from 4 to 3.
+Smelter: Charge reduced from 6 to 4.
+Eden's Soul: Charge reduced from 12 to 7.
+Sharp Straw: Recharge time reduced from 10 seconds to 5 seconds.
+Coupon: Charge reduced from 6 to 4.
+Book of the Dead: Charge reduced from 6 to 4.
+Sulfur: Charge reduced from 3 to 2.
+Fortune Cookie: Charge reduced from 2 to 1.
+Larynx: Charge increased from 12 to 20, Now starts at 50% charge when picked up instead of being almost empty.
+Magic Skin: Charge reduced from 6 to 3.
+Friend Finder: Charge reduced from 4 to 3.
+Anima Sola: Recharge time reduced from 15 seconds to 10 seconds.
+Book of Shadows: Now its invulnerability Shield lasts 15 seconds and persists when moving to the next room.
+Book of Revelations: Charge reduced from 6 to 4.
+Prayer Card: Charge reduced from 6 to 5.
+Crystal Ball: Charge reduced from 6 to 4.
+Satanic Bible: Charge reduced from 6 to 4.
+Teleport 2.0: Charge reduced from 4 to 3.
+Mr. ME!: Charge reduced from 4 to 3.
+Book of Virtues: Charge reduced from 3 to 2.
+Abyss: Charge reduced from 4 to 3.
+
+
+
+🗣️Nuevos Cambios/New Changes:
+V0.4
+
+💪Buff:
+Flip: 6-room charge to 3-room charge
+Recall: 3 Seconds Charge to 2 Seconds charge
+Void: 6-room charge to 3-room charge
+Breakfast: Now also grants +1 Soul Heart.
+A Snack: Now also grants +1 Soul Heart.
+Midnight Snack: Now also grants +1 Soul Heart.
+Lunch: Now also grants +1 Black Heart.
+Dinner: Now also grants +1 Black Heart.
+Dessert: Now also grants +1 Black Heart.
+Rotten Meat: Now also grants +1 Black Heart.
+Supper: Now also grants +1 Black Heart.
+Raw Liver: Now also grants +1 Soul Heart and +1 Black Heart.
+Bucket of Lard: Now also grants +1 Black Heart.
+The Body: Now grants +4 Heart Containers and fully heals all Red Heart containers.
+
+Characters:
+Tainted Forgotten Begin With Recall
+Blue Baby Begin With Montezuma's Revenge
+
+Room:
+The rewards for the challenge rooms were improved.
+
+🦷Bug Fixes:
+Minor issues resolved (getting stuck, extra enemies, etc.)
+
+🗣️Nuevos Cambios/New Changes:
+V0.35
+
+💪Buff:
+ALL characters now start with +1 Key and +1 Bomb (except Eden and Tainted Eden)
+
+The following enemies were replaced by these:
+Hanger by Bombgagger (Only in Cellar)
+Lil' Haunt By Goat (Only in Cellar)
+
+🫥Nerf:
+The additional enemy count in rooms was adjusted:
+1x1 and 1x2 rooms: about 45% more enemies on average (from 32% in Mines to 70% in Burning Basement).
+2x2 and L-shaped rooms: about 25% more enemies on average (from 6% in Mines to 76% in Ashpit 2x2 rooms).
+
+🦷Bug Fixes:
+The issue of getting stuck in Mineshaft was resolved.
+
+
+
+
+🗣️Nuevos Cambios/New Changes:
+V0.3
+
+🔁 NEW Pool:
+Golden Chest:
+Delirious
+Lil delirium
+
+💪Buff:
+Kidney Bean 1-room charge to 0.25 Seconds charge
+The Bean 1-room charge to 0.25 Seconds charge
+Butter Bean 3 Seconds Charge to 0.16 Seconds Charge
+Mom's Bracelet 1 Second Charge to 0.25 seconds Charge
+Brown Nugget 8.33 Seconds charge to 1.5 seconds Charge
+Flush! 4-room charge to 2-room charge
+Doctor's Remote 2-room charge to 1-room charge
+Plum Flute 4-room charge to 2-room charge
+Suplex! 6.67 Seconds charge to 3 Seconds Charge
+Notched Axe 64 to 251 uses before it runs out of charges
+Book of Sin 4-room charge to 2-room charge
+The Nail 6-room charge to 3-room charge
+Breath Of Life 4 Seconds charge to 3 Seconds Charge
+From 2 seconds of invincibility to 3 seconds of invincibility
+
+🤖 Rework:
+Berserk! It now needs to deal 240 base damage in order to be used
+Now it only starts with a 10% charge.
+now its effect lasts 15 seconds
+Isaac's Tears It no longer gains charges when firing
+it now gains a charge in 0.25 seconds
+
+💫Increase:
+Ahora las salas de 1x1 y 1x2 tendran un 50% mas de enemigos.
+Ahora las salas de 2x2 y las salas con forma de "L" tendran un 30% mas de enemigos.
+Now, 1x1 and 1x2 rooms will have 50% more enemies.
+Now, 2x2 rooms and L-shaped rooms will have 30% more enemies.
+
+The following bosses were replaced by these ones:
+Famine by Wormwood
+Pestilence by Min-Min
+War by Reap Creep
+Death by The Shell
+Conquest by Singe
+Headless Horseman by The Pile.
+These changes also affect Book of Revelation.
+
+💀 Enemies:
+Now these enemies can be champions:
+Mr. Maw
+Embryo
+Heart
+Buttlicker
+Mask
+Mask II
+Homunculus
+Begotten
+Flesh Death's Head
+Wizoob
+Swinger
+Strider
+Corn Mine
+Leper Flesh
+Mr. Mine
+Bishop
+
+👺New Enemies In Rooms:
+• Basement: Blurb and Bubbles.
+• Cellar: Hanger, Lil' Haunt and Polty.
+• Burning Basement: Candler, Blaster, Coal Boy, Coal Spider and Dragon Fly
+• Caves, Catacombs and Flooded Caves: Maw, Cloggy and Rock Spider.
+• Depths, Necropolis and Dank Depths: Unborn, Whipper, Snapper and Revenant.
+• Womb, Utero and Scarred Womb: Cyst.
+• Sheol: Goat, Holy Bony and Imp.
+• Cathedral: Angelic Baby and Bishop.
+• Chest: Greed Gaper.
+• Dark Room: Shady.
+• Downpour: Sucker and Drip.
+• Dross: Dinga and Henry.
+• Mines: Danny (Quake Grimace was removed from some rooms).
+• Ashpit: Coal Boy and Dust.
+• Mausoleum: Cultist.
+• Gehenna: Flaming Gaper.
+• Corpse: Rotting Gaper and Bone Fly.
+
+Bosses:
+• Flooded Caves: Wormwood
+• Catacombs: Min-Min, Reap Creep, The Shell, The Pile
+• Necropolis: Min-Min, The Shell, The Pile
+• Burning Basement: Singe
+• Depths: Singe
+
+Challenge Room:
+The number of enemies in each wave increases by 150%.
+
+🦷Bug Fixes:
+Fixed the bug where Tainted Lazarus would not start with the items from V0.1.
+
+🗣️Nuevos Cambios/New Changes:
+V0.2
+
+🔁 NEW Pool:
+Key Master:
+Sharp Key
+Box
+Skeleton Key
+
+💪Buff:
+Characters:
+Samson: Begin With Dull Razor
+Azazel: Begin With Daemon's Tail
+
+Items:
+Red Key 4-room charge to 3-room charge
+Mom's Bra 3-room charge to 2-room charge
+D12 3-room charge to 2-room charge
+Spider Butt 2-room charge to 1-room charge
+Lemon Mishap Changes its charge type from 2-rooms to 1.5 seconds.
+Sharp Straw 10-seconds charge to 5-seconds
+Red Candle 3.67 Seconds charge to 2 seconds
+The Candle 3.67 Seconds charge to 2 seconds
+The Boomerang 2.33 Seconds charge to 1.5 seconds
+Kamikaze 1-second cooldown to 0.5-seconds.
+
+💀 Enemies:
+Now these enemies can be champions:
+Eternal Fly
+Dart Fly
+Ring Fly
+Swarm
+Dip
+Squirt
+Spider
+Big Spider
+Moter
+Dank Squirt
+Brownie Corn
+Corn
+Dinga
+
+🤖 Rework:
+Breath Of Life 3 Seconds charge to 4 Seconds Charge
+Now you need to have it active for two seconds in order to take damage.
+The Hourglass 2-room charge to 3-room charge
+Now slow down for 14 seconds
+Mom's Bra: now petrifies for 6 seconds (was 7.3 seconds).
+
+👾New:
+Animaciones acceleradas:
+
+Accelerated animations of:
+Slot Machine
+Fortune Machine
+Blood donation Machine
+Beggar
+Devil Beggar
+Key Master
+Bomb Bum
+Donation Machine
+Shell Game
+
+🗣️Nuevos Cambios/New Changes:
+V0.1
+
+🔁 NEW Items on Pools
+Treasure Room:
+R Key
+Rock Bottom
+Bag of Crafting
+Redemption
+Skatole
+Sausage
+TMTRAINER
+Schoolbag
+
+Library:
+D6
+20/20
+
+Secret Room:
+Bag of Crafting
+
+Shop:
+Death Certificate for 60 Coins
+TMTRAINER for 15 Coins
+Mega Blast for 50 Coins
+Lucky Foot for 15 Coins
+Head of Keeper for 20 Coins
+Eye of Greed for 20 Coins
+Money = Power for 25 Coins
+X-Ray Vision for 15 Coins
+
+Baby Shop:
+Cambion Conception for 15 Coins
+Immaculate Conception for 15 Coins
+C Section for 60 Coins
+BFFS!
+
+Boss:
+Redemption
+Sausage
+Binge Eater
+
+Golden Chest:
+Mom's Key
+Bag of Crafting
+Skatole
+
+Old Chest:
+Rotten Baby
+
+Bomb Bum:
+Dr. Fetus
+
+Red Chest:
+Sumptorium
+
+Devil Room:
+Sumptorium: 2 Heart Containers
+
+💪Buffs: Items
+Monster Manual: 6-room charge to 3-room charge
+D20: 6-room charge to 3-room charge
+Delirious: 12-room charge to 10-room charge
+The Bible: 4-room charge to 2-room charge
+The Necronomicon: 4-room charge to 3-room charge
+Book of Virtues: 4-room charge to 3-room charge
+Stigmata: give 2 Heart Containers
+Member Card: Price drops from 15 coins to 10 coins.
+Mom's Bottle of Pills: 6-room charge to 3-room charge
+
+Characters:
+Isaac: Begin With Dice Bag and Rune Perthro
+Cain: Begin With Mom's Bottle of Pills And The Card "VIII - Justice?"
+Magdalene: Begin With Mom's Locket and Yum Heart functions like the active items of the Tainted characters
+Lazarus: Begin With The Card "Suicide King"
+Lilith: Begin With Adoption Papers
+Jacob and Esau: Begin With More Options
+Blue Baby: Begin With Petrified Poop
+Tainted Lazarus: Begin With Birthright and AAA Battery
+Tainted Blue Baby: Begin With Dirty Mind and Lil Larva
+Eve: Begin With The Mark
+Tainted Lost: Begin With Polydactyly and Wooden Cross
+Tainted Cain: Begin With Sack Head
+
+Shop:
+Now, 6 items are always sold in shops, and 8 in Tainted Keeper shops
