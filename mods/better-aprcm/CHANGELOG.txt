@@ -1,4 +1,11 @@
 🗣️Nuevos Cambios/New Changes:
+V0.5.5
+
+🧩 Repentance+ changes moved to the native mod:
+The Repentance+ changes of V0.5.4 (and Butter Bean 2 s, Jupiter, Jar of Wisps, Ocular Rift, Portable Slot, 2Spooky recalculation) are now built into the game by the native mod (core.so 1.2), without needing a resource mod.
+This mod no longer changes The Bean, Kidney Bean and Butter Bean, so their Repentance+ cooldowns apply (4 s, 4 s and 2 s).
+
+🗣️Nuevos Cambios/New Changes:
 V0.5.4
 
 🔁 Repentance+ changes:
