@@ -3,9 +3,10 @@
 
 Uso: python3 build.py <zip original V0.5> <carpeta de versión PC, p.ej. ../../1.7.9b.J835> <salida>
 
-- Las tablas (items, items_metadata, players, itempools, bosspools, entities2) pasan a patch/:
+- Las tablas (items, items_metadata, players, itempools, bosspools, entities2, locusts) pasan a patch/:
   solo se escriben los registros y atributos que el mod cambia respecto al juego.
-- Las salas (.stb) y locusts.xml siguen siendo archivos completos (el port no admite patch para ellos).
+- Las salas (.stb) siguen siendo archivos completos (el port no admite patch para ellas).
+- locusts.xml también va en patch/, sin las langostas de Repentance+ que el juego no tiene.
 - Correcciones de la V0.5.1: ver CHANGELOG.txt.
 """
 import collections, os, re, shutil, sys, tempfile, zipfile
@@ -42,6 +43,7 @@ POOL_ADD = {"treasure": [("710", "1", "1", "0.1")],          # Bag of Crafting
 POOL_SKIP = {("planetarium", "694")}                          # Heartbreak (no estaba en la lista)
 ENTITY_SET = {("80", "0", None): {"champion": "1"}}           # Moter campeón
 TEXT = {"name", "description", "gfx", "achievement", "tags"}  # textos/etiquetas: no se tocan
+LOCUST_SKIP = {9,12,19,48,52,53,62,63,64,68,69,71,73,74,89,95,99,100,106,108,110,112,114,116,125,140,144,150,154,162,165,168,169,172,176,178,180,182,183,187,190,191,194,200,201,202,207,209,210,213,214,220,228,230,231,232,236,237,242,243,244,247,248,250,254,256,258,259,262,264,265,266,267,269,272,273,276,277,278,279,280,281,300,302,303,306,308,309,310,313,314,315,317,321,330,331,335,336,337,342,350,353,356,363,367,371,372,375,378,379,385,387,388,391,393,395,398,399,401,402,403,404,405,408,409,415,417,418,420,423,425,429,432,436,443,446,447,448,449,450,453,457,459,460,462,463,466,469,473,491,495,497,498,502,503,506,508,511,514,517,519,520,524,525,533,541,542,543,544,546,548,549,554,560,561,563,570,574,575,576,581,583,591,592,593,594,596,597,598,603,606,608,614,615,617,618,629,637,643,645,646,647,663,679,689}
 ANM2_NAMES = {  # nombre en el mod V0.5 -> nombre que pide el juego
     "006.002_blood_donation_machine.anm2": "006.002_blood donation machine.anm2",
     "006.005_devil_beggar.anm2": "006.005_devil beggar.anm2",
@@ -206,17 +208,21 @@ def main():
     for f in sorted(os.listdir(f"{MR}/rooms")):
         os.makedirs(f"{OUT}/resources/rooms", exist_ok=True)
         shutil.copy(f"{MR}/rooms/{f}", f"{OUT}/resources/rooms/{f}")
-    # V0.5 escribía los números como "&#49;.&#53;" (= 1.5); el juego puede no traducirlos: se escriben normales
-    loc = open(f"{MR}/locusts.xml", encoding="utf-8-sig").read()
-    loc = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), loc)
-    open(f"{OUT}/resources/locusts.xml", "w", encoding="utf-8").write(loc)
+    # -------- locusts.xml (patch): solo los registros que la tabla del juego (iOS) tiene.
+    # Los de LOCUST_SKIP son de Repentance+: el port los deja fuera (check.txt de la V0.5.1).
+    mod = load(f"{MR}/locusts.xml")   # lxml traduce los "&#49;.&#53;" a números normales
+    root = E.Element("locusts"); n = 0
+    for m in elems(mod, {"locust"}):
+        if int(m.get("id")) in LOCUST_SKIP: continue
+        node(root, "locust", dict(m.attrib)); n += 1
+    write(f"{OUT}/patch/locusts.xml", root); log.append(f"locusts.xml: {n} langostas")
     os.makedirs(f"{OUT}/resources/gfx")
     for f in sorted(os.listdir(f"{MR}/gfx")):
         shutil.copy(f"{MR}/gfx/{f}", f"{OUT}/resources/gfx/{ANM2_NAMES.get(f, f)}")
     donation = os.path.join(PC, "resources/gfx/006.008_donationmachine.anm2")
     open(f"{OUT}/resources/gfx/006.008_donationmachine.anm2", "w", encoding="utf-8").write(
         speed_up(open(donation, encoding="utf-8-sig").read(), 2))
-    log.append("salas, locusts.xml y 9 animaciones como archivos completos")
+    log.append("salas y 9 animaciones como archivos completos")
 
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod.json"), f"{OUT}/mod.json")
     shutil.rmtree(tmp)
