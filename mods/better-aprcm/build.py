@@ -3,10 +3,10 @@
 
 Uso: python3 build.py <zip original V0.5> <carpeta de versión PC, p.ej. ../../1.7.9b.J835> <salida>
 
-- Las tablas (items, items_metadata, players, itempools, bosspools, entities2, locusts) pasan a patch/:
+- Las tablas (items, items_metadata, players, itempools, bosspools, entities2) pasan a patch/:
   solo se escriben los registros y atributos que el mod cambia respecto al juego.
 - Las salas (.stb) siguen siendo archivos completos (el port no admite patch para ellas).
-- locusts.xml también va en patch/, sin las langostas de Repentance+ que el juego no tiene.
+- locusts.xml es un archivo completo (sin patch en el port), sin las langostas de Repentance+.
 - Correcciones de la V0.5.1: ver CHANGELOG.txt.
 """
 import collections, os, re, shutil, sys, tempfile, zipfile
@@ -208,21 +208,23 @@ def main():
     for f in sorted(os.listdir(f"{MR}/rooms")):
         os.makedirs(f"{OUT}/resources/rooms", exist_ok=True)
         shutil.copy(f"{MR}/rooms/{f}", f"{OUT}/resources/rooms/{f}")
-    # -------- locusts.xml (patch): solo los registros que la tabla del juego (iOS) tiene.
-    # Los de LOCUST_SKIP son de Repentance+: el port los deja fuera (check.txt de la V0.5.1).
-    mod = load(f"{MR}/locusts.xml")   # lxml traduce los "&#49;.&#53;" a números normales
-    root = E.Element("locusts"); n = 0
-    for m in elems(mod, {"locust"}):
-        if int(m.get("id")) in LOCUST_SKIP: continue
-        node(root, "locust", dict(m.attrib)); n += 1
-    write(f"{OUT}/patch/locusts.xml", root); log.append(f"locusts.xml: {n} langostas")
+    # -------- locusts.xml: archivo completo (el port no acepta patch/ para esta tabla).
+    # Números normales en vez de "&#49;.&#53;", y sin las langostas de Repentance+ (LOCUST_SKIP),
+    # que el juego no tiene y el port deja fuera.
+    loc = open(f"{MR}/locusts.xml", encoding="utf-8-sig").read()
+    loc = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), loc)
+    loc = re.sub(r'<locust id="(\d+)"[^>]*/>',
+                 lambda m: "<!--" + m.group(0) + "-->" if int(m.group(1)) in LOCUST_SKIP else m.group(0), loc)
+    os.makedirs(f"{OUT}/resources", exist_ok=True)
+    open(f"{OUT}/resources/locusts.xml", "w", encoding="utf-8").write(loc)
+    log.append("locusts.xml: %d langostas activas" % sum(1 for l in loc.splitlines() if l.lstrip().startswith("<locust ")))
     os.makedirs(f"{OUT}/resources/gfx")
     for f in sorted(os.listdir(f"{MR}/gfx")):
         shutil.copy(f"{MR}/gfx/{f}", f"{OUT}/resources/gfx/{ANM2_NAMES.get(f, f)}")
     donation = os.path.join(PC, "resources/gfx/006.008_donationmachine.anm2")
     open(f"{OUT}/resources/gfx/006.008_donationmachine.anm2", "w", encoding="utf-8").write(
         speed_up(open(donation, encoding="utf-8-sig").read(), 2))
-    log.append("salas y 9 animaciones como archivos completos")
+    log.append("salas, locusts.xml y 9 animaciones como archivos completos")
 
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod.json"), f"{OUT}/mod.json")
     shutil.rmtree(tmp)

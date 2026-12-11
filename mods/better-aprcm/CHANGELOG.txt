@@ -3,7 +3,7 @@ V0.5.1
 
 🧩 Compatibility:
 The mod now uses the port's patch/ format: it only changes the values it lists, so it can be used together with other mods.
-Room files are still full files.
+Room files and locusts.xml are still full files.
 
 🦷Bug Fixes:
 items.xml had a syntax error (Old Bandage) that could stop the whole file from loading. Fixed.
