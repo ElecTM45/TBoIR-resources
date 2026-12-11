@@ -9,6 +9,8 @@ Room files and locusts.xml are still full files.
 items.xml had a syntax error (Old Bandage) that could stop the whole file from loading. Fixed.
 The accelerated animations of Blood Donation Machine, Devil Beggar, Shell Game, Key Master and Bomb Bum were not loading (wrong file names). Fixed.
 Donation Machine animations are now accelerated too (2x).
+Abyss locusts were not working: their damage values were written as character codes (&#49;.&#53;) instead of numbers (1.5). Fixed.
+Item qualities, The Bean, Kidney Bean and Jupiter had the same problem. Fixed.
 Added changes that were in the list but missing from the mod: Maggy's Bow, Magic Skin, Friend Finder, Crystal Ball, TMTRAINER price, Bag of Crafting in the Treasure Room, Astral Projection and Echo Chamber in the Planetarium, Moter champion.
 Recharge times now match the list: Glass Cannon 2 s, Isaac's Tears 0.25 s, The Bean 0.25 s, Kidney Bean 0.25 s, Butter Bean 0.16 s, Mom's Bracelet 0.25 s, Breath of Life 3 s, Lemon Mishap 1.5 s.
 

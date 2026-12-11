@@ -206,7 +206,10 @@ def main():
     for f in sorted(os.listdir(f"{MR}/rooms")):
         os.makedirs(f"{OUT}/resources/rooms", exist_ok=True)
         shutil.copy(f"{MR}/rooms/{f}", f"{OUT}/resources/rooms/{f}")
-    shutil.copy(f"{MR}/locusts.xml", f"{OUT}/resources/locusts.xml")
+    # V0.5 escribía los números como "&#49;.&#53;" (= 1.5); el juego puede no traducirlos: se escriben normales
+    loc = open(f"{MR}/locusts.xml", encoding="utf-8-sig").read()
+    loc = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), loc)
+    open(f"{OUT}/resources/locusts.xml", "w", encoding="utf-8").write(loc)
     os.makedirs(f"{OUT}/resources/gfx")
     for f in sorted(os.listdir(f"{MR}/gfx")):
         shutil.copy(f"{MR}/gfx/{f}", f"{OUT}/resources/gfx/{ANM2_NAMES.get(f, f)}")
