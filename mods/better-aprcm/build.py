@@ -29,14 +29,46 @@ ITEM_SET = {
     721: {"shopprice": "15"},              # TMTRAINER 15 monedas
     352: {"maxcharges": "60"},             # Glass Cannon 2 s
     323: {"maxcharges": "8"},              # Isaac's Tears 0.25 s
-    111: {"maxcharges": "8"},              # The Bean 0.25 s
-    421: {"maxcharges": "8"},              # Kidney Bean 0.25 s
+    111: {"maxcharges": "120", "chargetype": "timed"},  # The Bean 4 s (Repentance+)
+    421: {"maxcharges": "120", "chargetype": "timed"},  # Kidney Bean 4 s (Repentance+)
     294: {"maxcharges": "5"},              # Butter Bean 0.16 s
     604: {"maxcharges": "8"},              # Mom's Bracelet 0.25 s
     326: {"maxcharges": "90"},             # Breath of Life 3 s
     56:  {"maxcharges": "45"},             # Lemon Mishap 1.5 s
     219: {"hearts": "1", "blackhearts": "2"},  # Old Bandage (línea rota en V0.5)
-    554: {"cache": "color firedelay shotspeed"},  # 2Spooky: recalcular cadencia y vel. de disparo (bono en el mod nativo)
+    554: {"cache": "color firedelay shotspeed"},
+    643: {"unset": "soulhearts"},          # Revelation sin los 2 corazones de alma (Repentance+)  # 2Spooky: recalcular cadencia y vel. de disparo (bono en el mod nativo)
+}
+# Etiquetas de items_metadata.xml (Repentance+): (tipo, id) -> (agregar, quitar)
+MM = "monstermanual"
+META_TAGS = {
+    # Birthright de The Lost
+    ("item", 33): ("nolostbr", ""), ("item", 282): ("nolostbr", ""), ("item", 138): ("nolostbr", ""),
+    ("item", 549): ("", "nolostbr"), ("item", 115): ("", "nolostbr"), ("item", 72): ("", "nolostbr"),
+    ("item", 292): ("", "nolostbr"), ("item", 13): ("", "nolostbr"),
+    # Fuera de Greed: D7, Goat Head, Poke Go, Voodoo Head; trinkets Black Lipstick, Bible Tract, Child's Heart
+    ("item", 437): ("nogreed", ""), ("item", 215): ("nogreed", ""), ("item", 599): ("nogreed", ""),
+    ("item", 505): ("nogreed,summonable", ""),        # Poke Go: también sale en Lemegeton
+    ("trinket", 17): ("nogreed", ""), ("trinket", 18): ("nogreed", ""), ("trinket", 34): ("nogreed", ""),
+    ("trinket", 28): ("nochallenge", ""),              # Broken Ankh no sale en desafíos
+    ("item", 482): ("", "nodaily"),                    # Clicker en desafíos diarios
+    # Transformaciones
+    ("item", 725): ("poop", ""),                       # IBS -> Oh Crap
+    ("item", 148): ("fly", ""),                        # Infestation -> Beelzebub
+    ("item", 519): ("baby", ""),                       # Lil Delirium -> Conjoined
+    ("item", 390): ("angel", ""),                      # Seraphim -> Seraphim
+    # Efecto compartido entre Tainted Lazarus y su forma muerta
+    ("item", 602): ("lazarussharedglobal", ""),        # Member Card
+    ("item", 692): ("lazarussharedglobal", ""),        # Sanguine Bond
+    # Lemegeton: nuevas wisps
+    ("item", 616): ("summonable", ""),                 # Bird's Eye
+    ("item", 565): ("summonable," + MM, ""),           # Blood Puppy (+ Monster Manual)
+    ("item", 652): ("summonable," + MM, ""),           # Cube Baby (+ Monster Manual)
+    # Monster Manual
+    ("item", 526): (MM, ""), ("item", 188): (MM, ""), ("item", 518): (MM, ""), ("item", 170): (MM, ""),
+    ("item", 615): (MM, ""), ("item", 431): (MM, ""), ("item", 426): (MM, ""), ("item", 281): (MM, ""),
+    ("item", 174): (MM, ""), ("item", 682): (MM, ""),
+    ("item", 10): ("", MM),                            # Halo of Flies ya no
 }
 POOL_ADD = {"treasure": [("710", "1", "1", "0.1")],          # Bag of Crafting
             "planetarium": [("677", "0.8", "1", "0.1"),      # Astral Projection
@@ -147,7 +179,13 @@ def main():
         b = bi.get((m.tag, m.get("id")))
         if b is not None and m.get("quality") != b.get("quality"):
             node(root, m.tag, {"id": m.get("id"), "quality": m.get("quality")})
-    write(f"{OUT}/patch/items_metadata.xml", root); log.append(f"items_metadata.xml: {len(root)} calidades")
+    for (kind, iid), (add, rem) in META_TAGS.items():
+        assert (kind, str(iid)) in bi, (kind, iid)
+        a = {"id": str(iid)}
+        if rem: a["tags-remove"] = rem
+        if add: a["tags-add"] = add
+        node(root, kind, a)
+    write(f"{OUT}/patch/items_metadata.xml", root); log.append(f"items_metadata.xml: {len(root)} registros (calidades y etiquetas)")
 
     # -------- players.xml
     base, mod = load(f"{BASE}/players.xml"), load(f"{MR}/players.xml")

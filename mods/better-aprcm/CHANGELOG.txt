@@ -1,4 +1,18 @@
 🗣️Nuevos Cambios/New Changes:
+V0.5.4
+
+🔁 Repentance+ changes:
+The Bean and Kidney Bean: 4-second cooldown.
+Revelation: no longer gives 2 Soul Hearts.
+Birthright (The Lost): The Bible, How to Jump and Stigmata are now blocked; Brittle Bones, Ouija Board, Rosary, Satanic Bible and The Virus are now allowed.
+No longer in Greed mode: D7, Goat Head, Poke Go, Voodoo Head, and the trinkets Bible Tract, Black Lipstick and Child's Heart.
+Broken Ankh: no longer in challenges. Clicker: now available in daily challenges.
+Transformations: IBS counts for Oh Crap, Infestation for Beelzebub, Lil Delirium for Conjoined, Seraphim for Seraphim.
+Member Card and Sanguine Bond: shared between Tainted Lazarus and Dead Tainted Lazarus.
+Lemegeton: can now give Bird's Eye, Blood Puppy, Cube Baby and Poke Go wisps.
+Monster Manual: can now summon 7 Seals, Abel, Blood Puppy, Buddy in a Box, Cube Baby, Daddy Longlegs, Lil Dumpy, Multidimensional Baby, Obsessed Fan, Punching Bag, Rainbow Baby and Worm Friend; no longer Halo of Flies.
+
+🗣️Nuevos Cambios/New Changes:
 V0.5.3
 
 🔁 Rework:
