@@ -52,6 +52,28 @@ ANM2_NAMES = {  # nombre en el mod V0.5 -> nombre que pide el juego
     "006.009_bomb_bum.anm2": "006.009_bomb bum.anm2",
 }
 
+# Textos al recoger el objeto (patch/stringtable.sta), en inglés y español
+BK, SH = ("HP up + black heart", "+ Vida, + corazón negro"), ("HP up + soul heart", "+ Vida, + corazón de alma")
+PICKUP_TEXT = {
+    "RAW_LIVER_DESCRIPTION": ("HP up + soul heart + black heart", "+ Vida, + corazón de alma y negro"),
+    "LUNCH_DESCRIPTION": BK, "DINNER_DESCRIPTION": BK, "DESSERT_DESCRIPTION": BK,
+    "ROTTEN_MEAT_DESCRIPTION": BK, "BUCKET_OF_LARD_DESCRIPTION": BK, "SUPPER_DESCRIPTION": BK,
+    "OLD_BANDAGE_DESCRIPTION": BK,
+    "BREAKFAST_DESCRIPTION": SH, "A_SNACK_DESCRIPTION": SH, "MIDNIGHT_SNACK_DESCRIPTION": SH,
+    "STEM_CELLS_DESCRIPTION": SH,
+    "THE_NAIL_DESCRIPTION": ("Temporary demon form, no speed down", "Forma demoníaca (temporal), sin perder velocidad"),
+    "IV_BAG_DESCRIPTION": ("Portable blood bank + HP up", "Banco de sangre portátil, + Vida"),
+    "STIGMATA_DESCRIPTION": ("DMG + HP up x2", "+ Daño, + Vida x2"),
+    "PLACENTA_DESCRIPTION": ("Regeneration + HP up x2 + black heart", "+ Regeneración, + Vida x2, + corazón negro"),
+    "MAGIC_SCAB_DESCRIPTION": ("HP + luck up + black heart", "+ Vida, + Suerte, + corazón negro"),
+    "CONVERTER_DESCRIPTION": ("Convert your soul + black heart", "Convierte tu alma, + corazón negro"),
+    "MAGGYS_BOW_DESCRIPTION": ("HP up + soul heart + you feel healthy", "+ Vida, + corazón de alma; te sientes en plena forma"),
+    "THUNDER_THIGHS_DESCRIPTION": ("HP up + black heart + speed down", "+ Vida, + corazón negro, - Velocidad"),
+    "THE_BODY_DESCRIPTION": ("I feel all + full health", "Lo siento todo; salud completa"),
+    "GLASS_CANNON_DESCRIPTION": ("Be gentle... + HP up", "Con cuidado... + Vida"),
+    "JUPITER_DESCRIPTION": ("You're a gas giant! + heals", "¡Eres una enorme bola de gas! + cura"),
+}
+
 def load(path):
     t = open(path, encoding="utf-8-sig", errors="replace").read()
     t = t.replace('hearts="1 "maxhearts', 'hearts="1" maxhearts')  # error de la V0.5
@@ -203,6 +225,14 @@ def main():
         if sub is not None: a["subtype"] = sub
         a.update(ch); node(root, "entity", a); n += 1
     write(f"{OUT}/patch/entities2.xml", root); log.append(f"entities2.xml: {n} enemigos")
+
+    # -------- stringtable.sta (textos al recoger los objetos)
+    root = E.Element("stringtable"); cat = node(root, "category", {"name": "Items"})
+    for k, (en, es) in PICKUP_TEXT.items():
+        ke = node(cat, "key", {"name": k})
+        node(ke, "string", {"lang": "English"}).text = en
+        node(ke, "string", {"lang": "Spanish"}).text = es
+    write(f"{OUT}/patch/stringtable.sta", root); log.append(f"stringtable.sta: {len(PICKUP_TEXT)} textos")
 
     # -------- archivos completos: salas, langostas, animaciones
     for f in sorted(os.listdir(f"{MR}/rooms")):

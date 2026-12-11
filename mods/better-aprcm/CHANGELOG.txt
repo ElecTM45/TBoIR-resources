@@ -1,4 +1,11 @@
 🗣️Nuevos Cambios/New Changes:
+V0.5.2
+
+📝 Texts:
+The text shown when picking up an item now tells its new effect (English and Spanish):
+Raw Liver, Lunch, Dinner, Dessert, Breakfast, Rotten Meat, A Snack, Midnight Snack, Supper, Bucket of Lard, Stem Cells, Old Bandage, Magic Scab, Maggy's Bow, Thunder Thighs, Placenta, Stigmata, Converter, IV Bag, The Nail, The Body, Glass Cannon, Jupiter.
+
+🗣️Nuevos Cambios/New Changes:
 V0.5.1
 
 🧩 Compatibility:
