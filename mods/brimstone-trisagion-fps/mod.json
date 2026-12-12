@@ -1,0 +1,24 @@
+{
+  "id": "brimstone-trisagion-fps",
+  "name": { "en": "Brimstone & Trisagion FPS", "es": "Brimstone y Trisagion FPS" },
+  "version": "1.0",
+  "author": "TBoIR-resources",
+  "description": {
+    "en": "Fewer sprites when firing Brimstone and Trisagion: no blood droplets or splats from the beam.\nSettings: simplified beams (no glow at the beam origin and impact, no charge swirl shadow) and no blood gibs when enemies are hit.",
+    "es": "Menos sprites al disparar Brimstone y Trisagion: sin gotas ni salpicaduras de sangre del rayo.\nAjustes: rayos simplificados (sin brillo en el origen e impacto del rayo, sin sombra del remolino de carga) y sin trozos de sangre al golpear enemigos."
+  },
+  "settings": [
+    {
+      "key": "simple",
+      "kind": "switch",
+      "label": { "en": "Simplified beams", "es": "Rayos simplificados" },
+      "default": false
+    },
+    {
+      "key": "gore",
+      "kind": "switch",
+      "label": { "en": "No blood gibs", "es": "Sin trozos de sangre" },
+      "default": false
+    }
+  ]
+}
