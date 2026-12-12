@@ -18,7 +18,8 @@ BASE = os.path.join(PC, "resources-dlc3")
 # ---------------------------------------------------------------- decisiones V0.5.1
 # Cambios sin documentar que se quitan (vuelven al valor del juego)
 REVERT_ITEMS = {631, 483, 643, 655,            # Meat Cleaver, Mama Mega, Revelation, Spin to Win
-                111, 421, 294}                 # The Bean, Kidney Bean, Butter Bean: los pone el mod nativo (Repentance+)
+                111, 421, 294,                 # The Bean, Kidney Bean, Butter Bean: los pone el mod nativo (Repentance+)
+                351}                           # Mega Bean: 6 salas desde el mod nativo (explota como Mama Mega!)
 REVERT_PLAYERS = {11: {"items"}, 39: {"items", "trinket"}}  # Lazarus Risen, Tainted Jacob fantasma
 REVERT_ENTITIES = {("5", "10", "2"), ("821", "0", None)}     # corazón recogible "campeón", Blaster
 # Valores que se fijan (lo que dice la lista o lo que faltaba)

@@ -1,4 +1,11 @@
 🗣️Nuevos Cambios/New Changes:
+V0.5.6
+
+🧩 Mega Bean:
+This mod no longer changes Mega Bean's charge. The native mod (core.so 1.8.2) gives it the Repentance+ behavior: a Mama Mega! explosion in the current room and a 6-room charge.
+From now on, Repentance+ changes go in the native mod and this mod only adds new things.
+
+🗣️Nuevos Cambios/New Changes:
 V0.5.5
 
 🧩 Repentance+ changes moved to the native mod:
